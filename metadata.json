@@ -1,0 +1,6 @@
+{
+  "name": "LayarChat — Overlay Chat YouTube Transparan",
+  "description": "Studio konfigurasi dan overlay chat YouTube Live yang transparan, responsif, dan siap pakai untuk OBS Studio, Streamlabs, serta aplikasi live streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

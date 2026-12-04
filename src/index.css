@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #090a0f;
+    color: #f4f4f6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.overlay-mode,
+  html.overlay-mode body,
+  html.overlay-mode #root {
+    background: transparent !important;
+    background-color: transparent !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transparency checkerboard for OBS alpha preview */
+.alpha-checkerboard {
+  background-color: #13141a;
+  background-image:
+    linear-gradient(45deg, #1b1d26 25%, transparent 25%),
+    linear-gradient(-45deg, #1b1d26 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1b1d26 75%),
+    linear-gradient(-45deg, transparent 75%, #1b1d26 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+/* Subtle broadcast studio dot grid behind stage */
+.studio-stage-grid {
+  background-color: #0b0d13;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Text shadow presets for pure floating transparent mode */
+.chat-text-shadow-strong {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.96),
+    0 2px 8px rgba(0, 0, 0, 0.8),
+    0 0 1px rgba(0, 0, 0, 0.98);
+}
+
+.chat-text-shadow-medium {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.78),
+    0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.chat-text-shadow-subtle {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.chat-classic-outline {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.96),
+    0 0 5px rgba(0, 0, 0, 0.85),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Hide scrollbars cleanly in chat viewport */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Refined thin studio scrollbar */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Custom sleek studio range slider */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.35);
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #fe2c55;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #fe2c55;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+@keyframes giftShimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.gift-shimmer-once::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  pointer-events: none;
+  animation: giftShimmerSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Lightweight GPU-only chat entrance animations (transform + opacity, zero layout thrashing) */
+@keyframes chatPopBounceIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 10px, 0) scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(2px, -1px, 0) scale(1.018);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes chatSlideLeftIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-22px, 4px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes chatSlideUpIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes chatZoomFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes chatGiftEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 10px, 0) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(2px, -1px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes joinGentleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 5px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.chat-card-optimize {
+  contain: layout style;
+}
+
+.chat-anim-pop-bounce {
+  animation: chatPopBounceIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chat-anim-slide-left {
+  animation: chatSlideLeftIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.chat-anim-slide-up {
+  animation: chatSlideUpIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.chat-anim-zoom-fade {
+  animation: chatZoomFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.chat-anim-gift {
+  animation: chatGiftEntrance 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chat-anim-join {
+  animation: joinGentleIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes joinUserSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.join-user-swap {
+  animation: joinUserSwap 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.doc-hidden *,
+.doc-hidden *::after,
+.doc-hidden *::before {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

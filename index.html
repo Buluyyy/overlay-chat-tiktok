@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LayarChat Studio</title>
+    <meta name="description" content="Studio overlay chat dan alert TikTok Live transparan dengan statistik real-time untuk desktop overlay (.exe) dan OBS Studio." />
+    <meta property="og:title" content="LayarChat Studio" />
+    <meta property="og:description" content="Studio overlay chat dan alert TikTok Live transparan dengan statistik real-time untuk desktop overlay (.exe) dan OBS Studio." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/LayarChat_Studio_Neon_Streaming_Logo_67952776.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      if (/[?&]mode=(overlay|goal|alerts)\b/.test(window.location.search)) {
+        document.documentElement.classList.add('overlay-mode');
+        document.title = '\u200B';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
